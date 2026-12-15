@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+
+  --color-dark: #0b3d2e;
+  --color-dark2: #0e4a38;
+  --color-green: #1b7a43;
+  --color-green-light: #e9f5ec;
+  --color-bg: #f6f5f0;
+  --color-ink: #17241c;
+  --color-muted: #55655b;
+  --color-line: #e4e1d8;
+
+  /* Risk palette from the prototype; badge colours darkened slightly so white
+     text on them stays readable, with a separate "ink" shade for small text. */
+  --color-high: #c93838;
+  --color-high-bg: #fdeaea;
+  --color-high-ink: #a82828;
+  --color-high-line: #f3caca;
+  --color-mod: #a96c08;
+  --color-mod-bg: #fbf1df;
+  --color-mod-ink: #7d5208;
+  --color-mod-line: #f1ddb2;
+  --color-low: #25803a;
+  --color-low-bg: #eaf6ea;
+  --color-low-ink: #1c6530;
+  --color-low-line: #cfe9cf;
+  --color-notgood: #c2571a;
+  --color-notgood-bg: #fdeee3;
+  --color-notgood-ink: #944012;
+  --color-notgood-line: #f8d2b8;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #edebe3;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+@keyframes scanmove {
+  0%,
+  100% {
+    top: 12%;
+  }
+  50% {
+    top: 86%;
+  }
+}
+
+.scan-line {
+  animation: scanmove 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    top: 50%;
+  }
+  .animate-spin {
+    animation-duration: 3s;
+  }
+}
